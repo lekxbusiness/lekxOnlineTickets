@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Trip {
+  id          String    @id @default(cuid())
+  route       String    // e.g., "Uvira ↔ Bukavu"
+  departure   String    // departure city
+  destination String    // destination city
+  date        DateTime
+  time        String    // e.g., "08:00"
+  availableSeats Int    @default(50)
+  totalSeats  Int       @default(50)
+  price       Float
+  status      TripStatus @default(ACTIVE)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  tripId        String
+  trip          Trip          @relation(fields: [tripId], references: [id])
+  customerName  String
+  customerEmail String
+  customerPhone String
+  seats         Int           @default(1)
+  totalAmount   Float
+  status        BookingStatus @default(PENDING)
+  paymentRef    String?       @unique
+  qrCode        String?       @unique
+  qrCodeData    String?       // JSON data for QR verification
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  ticket        Ticket?
+}
+
+model Ticket {
+  id        String       @id @default(cuid())
+  bookingId String       @unique
+  booking   Booking      @relation(fields: [bookingId], references: [id])
+  qrCode    String       @unique
+  qrData    String       // Encrypted/signed data
+  status    TicketStatus @default(VALID)
+  scannedAt DateTime?
+  scannedBy String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  AGENT
+}
+
+enum TripStatus {
+  ACTIVE
+  INACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum BookingStatus {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum TicketStatus {
+  VALID
+  USED
+  EXPIRED
+  CANCELLED
+}
+
