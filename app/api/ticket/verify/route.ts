@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
             scannedAt: ticket.scannedAt,
             customerName: ticket.booking.customerName,
             seats: ticket.booking.seats,
+            travelClass: ticket.booking.travelClass,
           },
         },
         { status: 400 }
@@ -76,6 +77,7 @@ export async function POST(request: NextRequest) {
         bookingId: ticket.bookingId,
         customerName: ticket.booking.customerName,
         seats: ticket.booking.seats,
+        travelClass: ticket.booking.travelClass,
         trip: {
           route: ticket.booking.trip.route,
           departure: ticket.booking.trip.departure,

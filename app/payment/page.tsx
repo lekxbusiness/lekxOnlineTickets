@@ -40,7 +40,12 @@ export default function PaymentPage() {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US').format(price);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(price);
   };
 
   if (loading) {
@@ -111,17 +116,23 @@ export default function PaymentPage() {
                 <span>{booking.trip.time}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
+                <span className="text-lekx-dark">Travel Class:</span>
+                <span className="font-semibold text-lekx-gold capitalize">
+                  {booking.travelClass?.toLowerCase() || 'Third'} Class
+                </span>
+              </div>
+              <div className="flex justify-between py-2 border-b">
                 <span className="text-lekx-dark">Seats:</span>
                 <span>{booking.seats}</span>
               </div>
               <div className="flex justify-between py-2 border-b">
                 <span className="text-lekx-dark">Price per Seat:</span>
-                <span>{formatPrice(booking.trip.price)} CDF</span>
+                <span>{formatPrice(booking.pricePerSeat || 0)}</span>
               </div>
               <div className="flex justify-between py-4 border-t-2 border-lekx-gold">
                 <span className="text-xl font-bold text-lekx-dark">Total Amount:</span>
                 <span className="text-2xl font-bold text-lekx-gold">
-                  {formatPrice(booking.totalAmount)} CDF
+                  {formatPrice(booking.totalAmount)}
                 </span>
               </div>
             </div>

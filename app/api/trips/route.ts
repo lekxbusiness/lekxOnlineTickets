@@ -74,6 +74,12 @@ export async function POST(request: NextRequest) {
       availableSeats,
       totalSeats,
       price,
+      firstClassPrice,
+      secondClassPrice,
+      thirdClassPrice,
+      totalSeatsFirst,
+      totalSeatsSecond,
+      totalSeatsThird,
     } = body;
 
     const trip = await prisma.trip.create({
@@ -86,6 +92,15 @@ export async function POST(request: NextRequest) {
         availableSeats: availableSeats || totalSeats,
         totalSeats,
         price,
+        firstClassPrice: firstClassPrice || 35.00,
+        secondClassPrice: secondClassPrice || 30.00,
+        thirdClassPrice: thirdClassPrice || 20.00,
+        availableSeatsFirst: totalSeatsFirst || 120,
+        availableSeatsSecond: totalSeatsSecond || 120,
+        availableSeatsThird: totalSeatsThird || 120,
+        totalSeatsFirst: totalSeatsFirst || 120,
+        totalSeatsSecond: totalSeatsSecond || 120,
+        totalSeatsThird: totalSeatsThird || 120,
         status: 'ACTIVE',
       },
     });

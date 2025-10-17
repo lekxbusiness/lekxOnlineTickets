@@ -52,14 +52,28 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      // Update available seats
+      // Update available seats based on travel class
+      const updateData: any = {
+        availableSeats: {
+          decrement: booking.seats,
+        },
+      };
+
+      switch (booking.travelClass) {
+        case 'FIRST':
+          updateData.availableSeatsFirst = { decrement: booking.seats };
+          break;
+        case 'SECOND':
+          updateData.availableSeatsSecond = { decrement: booking.seats };
+          break;
+        case 'THIRD':
+          updateData.availableSeatsThird = { decrement: booking.seats };
+          break;
+      }
+
       await prisma.trip.update({
         where: { id: booking.tripId },
-        data: {
-          availableSeats: {
-            decrement: booking.seats,
-          },
-        },
+        data: updateData,
       });
 
       // Generate QR code data
@@ -68,6 +82,7 @@ export async function POST(request: NextRequest) {
         tripId: booking.tripId,
         customerName: booking.customerName,
         seats: booking.seats,
+        travelClass: booking.travelClass,
         timestamp: Date.now(),
       };
 

@@ -31,6 +31,18 @@ model Trip {
   totalSeats  Int       @default(50)
   price       Float
   status      TripStatus @default(ACTIVE)
+  
+  // Class-based pricing and seats
+  firstClassPrice      Float   @default(35.00)
+  secondClassPrice     Float   @default(30.00)
+  thirdClassPrice      Float   @default(20.00)
+  availableSeatsFirst  Int     @default(120)
+  availableSeatsSecond Int     @default(120)
+  availableSeatsThird  Int     @default(120)
+  totalSeatsFirst      Int     @default(120)
+  totalSeatsSecond     Int     @default(120)
+  totalSeatsThird      Int     @default(120)
+  
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   bookings    Booking[]
@@ -44,6 +56,8 @@ model Booking {
   customerEmail String
   customerPhone String
   seats         Int           @default(1)
+  travelClass   TravelClass?  @default(THIRD)
+  pricePerSeat  Float?
   totalAmount   Float
   status        BookingStatus @default(PENDING)
   paymentRef    String?       @unique
@@ -92,5 +106,11 @@ enum TicketStatus {
   USED
   EXPIRED
   CANCELLED
+}
+
+enum TravelClass {
+  FIRST
+  SECOND
+  THIRD
 }
 

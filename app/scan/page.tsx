@@ -162,6 +162,12 @@ export default function ScanPage() {
                 <span className="text-green-700">{lastResult.ticket.customerName}</span>
               </div>
               <div className="flex justify-between py-2 border-b border-green-200">
+                <span className="font-semibold text-green-800">Travel Class:</span>
+                <span className="text-green-700 capitalize">
+                  {lastResult.ticket.travelClass?.toLowerCase() || 'Third'} Class
+                </span>
+              </div>
+              <div className="flex justify-between py-2 border-b border-green-200">
                 <span className="font-semibold text-green-800">Seats:</span>
                 <span className="text-green-700">{lastResult.ticket.seats}</span>
               </div>

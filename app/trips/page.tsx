@@ -15,6 +15,12 @@ interface Trip {
   totalSeats: number;
   price: number;
   status: string;
+  firstClassPrice: number;
+  secondClassPrice: number;
+  thirdClassPrice: number;
+  availableSeatsFirst: number;
+  availableSeatsSecond: number;
+  availableSeatsThird: number;
 }
 
 export default function TripsPage() {
@@ -59,7 +65,12 @@ export default function TripsPage() {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US').format(price);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(price);
   };
 
   return (
@@ -157,7 +168,7 @@ export default function TripsPage() {
                           {trip.availableSeats} seats left
                         </span>
                       </div>
-                      <div className="grid md:grid-cols-3 gap-4 text-lekx-dark/70">
+                      <div className="grid md:grid-cols-3 gap-4 text-lekx-dark/70 mb-4">
                         <div>
                           <span className="font-semibold">Departure:</span>{' '}
                           {trip.departure}
@@ -171,11 +182,38 @@ export default function TripsPage() {
                           {formatDate(trip.date)} at {trip.time}
                         </div>
                       </div>
+                      {/* Class Pricing */}
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="bg-lekx-light p-3 rounded-lg text-center">
+                          <div className="text-xs text-lekx-dark/70 mb-1">1st Class</div>
+                          <div className="text-lg font-bold text-lekx-gold">
+                            {formatPrice(trip.firstClassPrice)}
+                          </div>
+                          <div className="text-xs text-lekx-dark/60">
+                            {trip.availableSeatsFirst} seats
+                          </div>
+                        </div>
+                        <div className="bg-lekx-light p-3 rounded-lg text-center">
+                          <div className="text-xs text-lekx-dark/70 mb-1">2nd Class</div>
+                          <div className="text-lg font-bold text-lekx-gold">
+                            {formatPrice(trip.secondClassPrice)}
+                          </div>
+                          <div className="text-xs text-lekx-dark/60">
+                            {trip.availableSeatsSecond} seats
+                          </div>
+                        </div>
+                        <div className="bg-lekx-light p-3 rounded-lg text-center">
+                          <div className="text-xs text-lekx-dark/70 mb-1">3rd Class</div>
+                          <div className="text-lg font-bold text-lekx-gold">
+                            {formatPrice(trip.thirdClassPrice)}
+                          </div>
+                          <div className="text-xs text-lekx-dark/60">
+                            {trip.availableSeatsThird} seats
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     <div className="mt-6 md:mt-0 md:ml-6 text-center">
-                      <div className="text-3xl font-bold text-lekx-gold mb-2">
-                        {formatPrice(trip.price)} CDF
-                      </div>
                       <Link
                         href={`/book?tripId=${trip.id}`}
                         className={`inline-block px-6 py-3 rounded-lg font-semibold transition-colors ${

@@ -68,9 +68,22 @@ export default function Home() {
                 <p className="text-lekx-dark/70 mb-4">
                   Daily departures connecting two major cities on Lake Tanganyika
                 </p>
-                <div className="flex justify-between text-sm text-lekx-dark/60">
-                  <span>Duration: ~2 hours</span>
-                  <span>Price: 15,000 CDF</span>
+                <div className="mb-4">
+                  <div className="text-sm text-lekx-dark/60 mb-2">Duration: ~2 hours</div>
+                  <div className="grid grid-cols-3 gap-2 text-xs">
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">1st Class</div>
+                      <div className="text-lekx-gold font-bold">$35</div>
+                    </div>
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">2nd Class</div>
+                      <div className="text-lekx-gold font-bold">$30</div>
+                    </div>
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">3rd Class</div>
+                      <div className="text-lekx-gold font-bold">$20</div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -84,9 +97,22 @@ export default function Home() {
                 <p className="text-lekx-dark/70 mb-4">
                   Regular service to Kalemie with comfortable boats
                 </p>
-                <div className="flex justify-between text-sm text-lekx-dark/60">
-                  <span>Duration: ~4 hours</span>
-                  <span>Price: 20,000 CDF</span>
+                <div className="mb-4">
+                  <div className="text-sm text-lekx-dark/60 mb-2">Duration: ~4 hours</div>
+                  <div className="grid grid-cols-3 gap-2 text-xs">
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">1st Class</div>
+                      <div className="text-lekx-gold font-bold">$35</div>
+                    </div>
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">2nd Class</div>
+                      <div className="text-lekx-gold font-bold">$30</div>
+                    </div>
+                    <div className="bg-lekx-light p-2 rounded text-center">
+                      <div className="font-semibold text-lekx-dark">3rd Class</div>
+                      <div className="text-lekx-gold font-bold">$20</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

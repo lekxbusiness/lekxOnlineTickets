@@ -15,6 +15,12 @@ interface Trip {
   availableSeats: number;
   totalSeats: number;
   price: number;
+  firstClassPrice: number;
+  secondClassPrice: number;
+  thirdClassPrice: number;
+  availableSeatsFirst: number;
+  availableSeatsSecond: number;
+  availableSeatsThird: number;
 }
 
 export default function BookPage() {
@@ -30,6 +36,7 @@ export default function BookPage() {
     customerEmail: '',
     customerPhone: '',
     seats: 1,
+    travelClass: 'THIRD' as 'FIRST' | 'SECOND' | 'THIRD',
   });
 
   useEffect(() => {
@@ -54,8 +61,27 @@ export default function BookPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!trip || trip.availableSeats < formData.seats) {
-      toast.error('Not enough seats available');
+    if (!trip) {
+      toast.error('Trip not found');
+      return;
+    }
+
+    // Check seat availability based on selected class
+    let availableSeats = 0;
+    switch (formData.travelClass) {
+      case 'FIRST':
+        availableSeats = trip.availableSeatsFirst;
+        break;
+      case 'SECOND':
+        availableSeats = trip.availableSeatsSecond;
+        break;
+      case 'THIRD':
+        availableSeats = trip.availableSeatsThird;
+        break;
+    }
+
+    if (availableSeats < formData.seats) {
+      toast.error(`Not enough ${formData.travelClass.toLowerCase()} class seats available. Only ${availableSeats} seats remaining.`);
       return;
     }
 
@@ -100,10 +126,43 @@ export default function BookPage() {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US').format(price);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(price);
   };
 
-  const totalAmount = trip ? trip.price * formData.seats : 0;
+  const getPricePerSeat = () => {
+    if (!trip) return 0;
+    switch (formData.travelClass) {
+      case 'FIRST':
+        return trip.firstClassPrice;
+      case 'SECOND':
+        return trip.secondClassPrice;
+      case 'THIRD':
+        return trip.thirdClassPrice;
+      default:
+        return 0;
+    }
+  };
+
+  const getAvailableSeats = () => {
+    if (!trip) return 0;
+    switch (formData.travelClass) {
+      case 'FIRST':
+        return trip.availableSeatsFirst;
+      case 'SECOND':
+        return trip.availableSeatsSecond;
+      case 'THIRD':
+        return trip.availableSeatsThird;
+      default:
+        return 0;
+    }
+  };
+
+  const totalAmount = getPricePerSeat() * formData.seats;
 
   if (loading) {
     return (
@@ -169,15 +228,21 @@ export default function BookPage() {
                   <span className="font-semibold text-lekx-dark">Time:</span>{' '}
                   <span className="text-lekx-dark/70">{trip.time}</span>
                 </div>
-                <div>
-                  <span className="font-semibold text-lekx-dark">Available Seats:</span>{' '}
-                  <span className="text-lekx-dark/70">{trip.availableSeats}</span>
-                </div>
                 <div className="pt-4 border-t">
+                  <span className="font-semibold text-lekx-dark">Selected Class:</span>{' '}
+                  <span className="text-lg font-bold text-lekx-gold capitalize">
+                    {formData.travelClass.toLowerCase()}
+                  </span>
+                </div>
+                <div>
                   <span className="font-semibold text-lekx-dark">Price per Seat:</span>{' '}
                   <span className="text-2xl font-bold text-lekx-gold">
-                    {formatPrice(trip.price)} CDF
+                    {formatPrice(getPricePerSeat())}
                   </span>
+                </div>
+                <div>
+                  <span className="font-semibold text-lekx-dark">Available Seats:</span>{' '}
+                  <span className="text-lekx-dark/70">{getAvailableSeats()} remaining</span>
                 </div>
               </div>
             </div>
@@ -185,8 +250,75 @@ export default function BookPage() {
             {/* Booking Form */}
             <div className="bg-white rounded-lg shadow-md p-6">
               <h2 className="text-xl font-semibold text-lekx-dark mb-4">
-                Passenger Information
+                Select Travel Class
               </h2>
+              
+              {/* Class Selection */}
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, travelClass: 'FIRST' })}
+                  className={`p-4 rounded-lg border-2 transition-all ${
+                    formData.travelClass === 'FIRST'
+                      ? 'border-lekx-gold bg-lekx-gold/10'
+                      : 'border-gray-200 hover:border-lekx-gold/50'
+                  }`}
+                >
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-lekx-dark">1st Class</div>
+                    <div className="text-lg font-bold text-lekx-gold mt-1">
+                      {formatPrice(trip.firstClassPrice)}
+                    </div>
+                    <div className="text-xs text-lekx-dark/70 mt-1">
+                      {trip.availableSeatsFirst} seats
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, travelClass: 'SECOND' })}
+                  className={`p-4 rounded-lg border-2 transition-all ${
+                    formData.travelClass === 'SECOND'
+                      ? 'border-lekx-gold bg-lekx-gold/10'
+                      : 'border-gray-200 hover:border-lekx-gold/50'
+                  }`}
+                >
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-lekx-dark">2nd Class</div>
+                    <div className="text-lg font-bold text-lekx-gold mt-1">
+                      {formatPrice(trip.secondClassPrice)}
+                    </div>
+                    <div className="text-xs text-lekx-dark/70 mt-1">
+                      {trip.availableSeatsSecond} seats
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, travelClass: 'THIRD' })}
+                  className={`p-4 rounded-lg border-2 transition-all ${
+                    formData.travelClass === 'THIRD'
+                      ? 'border-lekx-gold bg-lekx-gold/10'
+                      : 'border-gray-200 hover:border-lekx-gold/50'
+                  }`}
+                >
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-lekx-dark">3rd Class</div>
+                    <div className="text-lg font-bold text-lekx-gold mt-1">
+                      {formatPrice(trip.thirdClassPrice)}
+                    </div>
+                    <div className="text-xs text-lekx-dark/70 mt-1">
+                      {trip.availableSeatsThird} seats
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              <h3 className="text-lg font-semibold text-lekx-dark mb-4">
+                Passenger Information
+              </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-lekx-dark mb-2">
@@ -244,25 +376,42 @@ export default function BookPage() {
                     type="number"
                     required
                     min="1"
-                    max={trip.availableSeats}
+                    max={getAvailableSeats()}
                     value={formData.seats}
                     onChange={(e) =>
                       setFormData({ ...formData, seats: parseInt(e.target.value) })
                     }
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
                   />
+                  <p className="text-xs text-lekx-dark/60 mt-1">
+                    Maximum {getAvailableSeats()} seats available
+                  </p>
                 </div>
 
                 <div className="pt-4 border-t">
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-lekx-dark font-semibold">Total Amount:</span>
-                    <span className="text-2xl font-bold text-lekx-gold">
-                      {formatPrice(totalAmount)} CDF
-                    </span>
+                  <div className="space-y-2 mb-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-lekx-dark/70">Price per seat:</span>
+                      <span className="text-lekx-dark font-semibold">
+                        {formatPrice(getPricePerSeat())}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-lekx-dark/70">Number of seats:</span>
+                      <span className="text-lekx-dark font-semibold">
+                        {formData.seats}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center pt-2 border-t">
+                      <span className="text-lekx-dark font-semibold text-lg">Total Amount:</span>
+                      <span className="text-2xl font-bold text-lekx-gold">
+                        {formatPrice(totalAmount)}
+                      </span>
+                    </div>
                   </div>
                   <button
                     type="submit"
-                    disabled={submitting || trip.availableSeats < formData.seats}
+                    disabled={submitting || getAvailableSeats() < formData.seats}
                     className="w-full bg-lekx-gold text-white py-3 rounded-lg font-semibold hover:bg-lekx-orange transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                   >
                     {submitting ? 'Processing...' : 'Proceed to Payment'}
