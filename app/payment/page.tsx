@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import Navbar from '@/components/Navbar';
+import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
+
+const Navbar = dynamic(() => import('@/components/Navbar'), {
+  ssr: false,
+  loading: () => <div className="h-16 bg-white shadow-sm" />
+});
 
 export default function PaymentPage() {
   const searchParams = useSearchParams();
@@ -79,80 +84,109 @@ export default function PaymentPage() {
     <>
       <Navbar />
       
-      <main className="min-h-screen bg-lekx-light py-8">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-md p-8">
-            <h1 className="text-3xl font-bold text-lekx-dark mb-6 text-center">
+      <main className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold text-lekx-dark mb-4">
               Complete Your Payment
             </h1>
+            <p className="text-lg text-lekx-dark/70 max-w-2xl mx-auto">
+              Review your booking details and proceed to secure payment
+            </p>
+          </div>
 
-            <div className="space-y-4 mb-8">
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Booking ID:</span>
-                <span className="font-mono text-sm">{booking.id}</span>
+          <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div className="text-center mb-8">
+              <div className="text-6xl mb-4">💳</div>
+              <h2 className="text-2xl font-bold text-lekx-dark mb-2">Payment Summary</h2>
+              <p className="text-lekx-dark/70">Review your booking before payment</p>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6 mb-8">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">👤 Passenger:</span>
+                    <span className="font-bold text-lekx-dark">{booking.customerName}</span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">📍 Route:</span>
+                    <span className="text-lekx-dark font-medium">{booking.trip.route}</span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">🚢 From:</span>
+                    <span className="text-lekx-dark font-medium">{booking.trip.departure}</span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">🎯 To:</span>
+                    <span className="text-lekx-dark font-medium">{booking.trip.destination}</span>
+                  </div>
+                  <div className="flex justify-between py-3">
+                    <span className="font-semibold text-lekx-dark">🕒 Date & Time:</span>
+                    <span className="text-lekx-dark font-medium">
+                      {new Date(booking.trip.date).toLocaleDateString()} at {booking.trip.time}
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">🪑 Class:</span>
+                    <span className="font-bold text-lekx-gold capitalize">
+                      {booking.travelClass?.toLowerCase() || 'Third'} Class
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">🪑 Seats:</span>
+                    <span className="text-lekx-dark font-medium">{booking.seats}</span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">💰 Price per Seat:</span>
+                    <span className="text-lekx-dark font-medium">{formatPrice(booking.pricePerSeat || 0)}</span>
+                  </div>
+                  <div className="flex justify-between py-3 border-b border-gray-200">
+                    <span className="font-semibold text-lekx-dark">📋 Booking ID:</span>
+                    <span className="font-mono text-xs text-lekx-dark/70">{booking.id}</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Passenger:</span>
-                <span className="font-semibold">{booking.customerName}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Route:</span>
-                <span>{booking.trip.route}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Departure:</span>
-                <span>{booking.trip.departure}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Destination:</span>
-                <span>{booking.trip.destination}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Date:</span>
-                <span>{new Date(booking.trip.date).toLocaleDateString()}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Time:</span>
-                <span>{booking.trip.time}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Travel Class:</span>
-                <span className="font-semibold text-lekx-gold capitalize">
-                  {booking.travelClass?.toLowerCase() || 'Third'} Class
-                </span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Seats:</span>
-                <span>{booking.seats}</span>
-              </div>
-              <div className="flex justify-between py-2 border-b">
-                <span className="text-lekx-dark">Price per Seat:</span>
-                <span>{formatPrice(booking.pricePerSeat || 0)}</span>
-              </div>
-              <div className="flex justify-between py-4 border-t-2 border-lekx-gold">
-                <span className="text-xl font-bold text-lekx-dark">Total Amount:</span>
-                <span className="text-2xl font-bold text-lekx-gold">
-                  {formatPrice(booking.totalAmount)}
-                </span>
+              
+              <div className="bg-lekx-gold/10 border-2 border-lekx-gold/20 rounded-xl p-6 mt-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-2xl font-bold text-lekx-dark">Total Amount:</span>
+                  <span className="text-4xl font-bold text-lekx-gold">
+                    {formatPrice(booking.totalAmount)}
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="bg-lekx-light p-4 rounded-lg mb-6">
-              <p className="text-sm text-lekx-dark/70 text-center">
-                You will be redirected to Flutterwave's secure payment page to complete your transaction.
-              </p>
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
+              <div className="flex items-start gap-4">
+                <div className="text-2xl">🔒</div>
+                <div>
+                  <h3 className="font-bold text-lekx-dark mb-2">Secure Payment</h3>
+                  <p className="text-lekx-dark/70 text-sm">
+                    You will be redirected to Flutterwave's secure payment page to complete your transaction safely. 
+                    Your payment information is encrypted and protected.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <button
               onClick={handlePayment}
-              className="w-full bg-lekx-gold text-white py-4 rounded-lg font-semibold text-lg hover:bg-lekx-orange transition-colors"
+              className="w-full bg-lekx-gold text-white py-5 rounded-xl font-bold text-xl hover:bg-lekx-orange transition-all duration-200 shadow-lg hover:shadow-xl min-h-[64px] flex items-center justify-center"
             >
-              Pay with Flutterwave
+              💳 Pay Now - {formatPrice(booking.totalAmount)}
             </button>
 
-            <p className="text-center text-sm text-lekx-dark/60 mt-4">
-              Secure payment powered by Flutterwave
-            </p>
+            <div className="text-center mt-6">
+              <p className="text-sm text-lekx-dark/60 flex items-center justify-center gap-2">
+                <span>🔐</span>
+                Secure payment powered by Flutterwave
+              </p>
+            </div>
           </div>
         </div>
       </main>

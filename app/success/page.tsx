@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Navbar from '@/components/Navbar';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
+
+const Navbar = dynamic(() => import('@/components/Navbar'), {
+  ssr: false,
+  loading: () => <div className="h-16 bg-white shadow-sm" />
+});
 
 export default function SuccessPage() {
   const searchParams = useSearchParams();

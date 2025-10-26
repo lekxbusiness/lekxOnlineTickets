@@ -9,47 +9,54 @@ export default function Navbar() {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <Link href="/" className="flex items-center">
-              <span className="text-2xl font-bold text-lekx-gold">
-                LEKX
-              </span>
-              <span className="ml-2 text-sm text-lekx-dark">
-                Water Transport
-              </span>
-            </Link>
-          </div>
+    <nav className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="text-2xl">⛵</div>
+            <div>
+              <div className="text-xl font-bold text-lekx-gold">LEKX</div>
+              <div className="text-xs text-lekx-dark/70 hidden sm:block">Water Transport</div>
+            </div>
+          </Link>
 
-          <div className="flex items-center space-x-8">
+          <div className="flex items-center space-x-6">
             <Link
               href="/"
-              className={`text-sm font-medium transition-colors ${
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive('/')
-                  ? 'text-lekx-gold border-b-2 border-lekx-gold'
-                  : 'text-lekx-dark hover:text-lekx-gold'
+                  ? 'bg-lekx-gold text-white shadow-md'
+                  : 'text-lekx-dark hover:bg-gray-100 hover:text-lekx-gold'
               }`}
             >
-              Home
+              🏠 Home
             </Link>
             <Link
               href="/trips"
-              className={`text-sm font-medium transition-colors ${
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive('/trips')
-                  ? 'text-lekx-gold border-b-2 border-lekx-gold'
-                  : 'text-lekx-dark hover:text-lekx-gold'
+                  ? 'bg-lekx-gold text-white shadow-md'
+                  : 'text-lekx-dark hover:bg-gray-100 hover:text-lekx-gold'
               }`}
             >
-              View Trips
+              🚢 Find Trips
+            </Link>
+            <Link
+              href="/scan"
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                isActive('/scan')
+                  ? 'bg-lekx-gold text-white shadow-md'
+                  : 'text-lekx-dark hover:bg-gray-100 hover:text-lekx-gold'
+              }`}
+            >
+              📱 Scan Ticket
             </Link>
             <Link
               href="/admin/login"
-              className={`text-sm font-medium transition-colors ${
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive('/admin/login')
-                  ? 'text-lekx-gold border-b-2 border-lekx-gold'
-                  : 'text-lekx-dark hover:text-lekx-gold'
+                  ? 'bg-lekx-gold text-white shadow-md'
+                  : 'text-lekx-dark/60 hover:bg-gray-100 hover:text-lekx-dark text-xs'
               }`}
             >
               Admin

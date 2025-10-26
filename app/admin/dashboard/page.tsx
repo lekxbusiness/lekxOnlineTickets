@@ -346,88 +346,89 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-lekx-light">
       {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="bg-white shadow-sm border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-2xl font-bold text-lekx-dark">LEKX Admin Dashboard</h1>
-              <p className="text-sm text-lekx-dark/70">Manage trips and bookings</p>
+              <h1 className="text-3xl font-bold text-lekx-dark flex items-center">
+                <span className="mr-3">⚙️</span>
+                LEKX Admin Dashboard
+              </h1>
+              <p className="text-lg text-lekx-dark/70 mt-1">Manage trips, bookings, and operations</p>
             </div>
             <div className="flex gap-4">
               <a
                 href="/"
-                className="px-4 py-2 text-lekx-dark hover:text-lekx-gold transition-colors"
+                className="px-6 py-3 text-lekx-dark hover:text-lekx-gold transition-all duration-200 rounded-xl hover:bg-gray-100 font-medium"
               >
-                View Site
+                🌐 View Site
               </a>
               <button
                 onClick={handleLogout}
-                className="px-4 py-2 bg-lekx-gold text-white rounded-lg hover:bg-lekx-orange transition-colors"
+                className="px-6 py-3 bg-lekx-gold text-white rounded-xl hover:bg-lekx-orange transition-all duration-200 font-medium shadow-lg hover:shadow-xl"
               >
-                Logout
+                🚪 Logout
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
             <div className="flex items-center">
-              <div className="flex-shrink-0 bg-lekx-gold/10 p-3 rounded-lg">
-                <svg className="h-6 w-6 text-lekx-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+              <div className="flex-shrink-0 bg-lekx-gold/10 p-4 rounded-xl">
+                <span className="text-3xl">🚢</span>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-lekx-dark/70">Total Trips</p>
-                <p className="text-2xl font-bold text-lekx-dark">{totalTrips}</p>
+                <p className="text-sm font-semibold text-lekx-dark/70">Total Trips</p>
+                <p className="text-3xl font-bold text-lekx-dark">{totalTrips}</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
             <div className="flex items-center">
-              <div className="flex-shrink-0 bg-green-100 p-3 rounded-lg">
-                <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+              <div className="flex-shrink-0 bg-green-100 p-4 rounded-xl">
+                <span className="text-3xl">💰</span>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-lekx-dark/70">Total Revenue</p>
-                <p className="text-2xl font-bold text-lekx-dark">{formatPrice(totalRevenue)}</p>
+                <p className="text-sm font-semibold text-lekx-dark/70">Total Revenue</p>
+                <p className="text-3xl font-bold text-lekx-dark">{formatPrice(totalRevenue)}</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
             <div className="flex items-center">
-              <div className="flex-shrink-0 bg-blue-100 p-3 rounded-lg">
-                <svg className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
-                </svg>
+              <div className="flex-shrink-0 bg-blue-100 p-4 rounded-xl">
+                <span className="text-3xl">🎫</span>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-lekx-dark/70">Tickets Sold</p>
-                <p className="text-2xl font-bold text-lekx-dark">{totalTicketsSold}</p>
+                <p className="text-sm font-semibold text-lekx-dark/70">Tickets Sold</p>
+                <p className="text-3xl font-bold text-lekx-dark">{totalTicketsSold}</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Actions */}
-        <div className="mb-6">
-          <button
-            onClick={() => {
-              resetForm();
-              setShowModal(true);
-            }}
-            className="bg-lekx-gold text-white px-6 py-3 rounded-lg font-semibold hover:bg-lekx-orange transition-colors"
-          >
-            + Add New Trip
-          </button>
+        <div className="mb-8">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold text-lekx-dark">Trip Management</h2>
+            <button
+              onClick={() => {
+                resetForm();
+                setShowModal(true);
+              }}
+              className="bg-lekx-gold text-white px-8 py-4 rounded-xl font-bold hover:bg-lekx-orange transition-all duration-200 shadow-lg hover:shadow-xl flex items-center gap-3"
+            >
+              <span className="text-xl">➕</span>
+              Add New Trip
+            </button>
+          </div>
         </div>
 
         {/* Trips List */}
@@ -488,7 +489,7 @@ export default function AdminDashboard() {
                           <span className="font-medium">{trip.availableSeatsThird} / {trip.totalSeatsThird}</span>
                         </div>
                       </div>
-                    </td>
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-lekx-dark">
                         <div className="font-medium">{stats.total.passengers} passengers</div>
@@ -681,31 +682,31 @@ export default function AdminDashboard() {
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
                     />
                   </div>
-                <div>
-                  <label className="block text-sm font-medium text-lekx-dark mb-2">
+                  <div>
+                    <label className="block text-sm font-medium text-lekx-dark mb-2">
                       2nd Class Seats
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    min="1"
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min="1"
                       value={formData.totalSeatsSecond}
                       onChange={(e) => setFormData({ ...formData, totalSeatsSecond: parseInt(e.target.value) })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-lekx-dark mb-2">
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-lekx-dark mb-2">
                       3rd Class Seats
-                  </label>
-                  <input
-                    type="number"
-                    required
+                    </label>
+                    <input
+                      type="number"
+                      required
                       min="1"
                       value={formData.totalSeatsThird}
                       onChange={(e) => setFormData({ ...formData, totalSeatsThird: parseInt(e.target.value) })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
-                  />
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lekx-gold focus:border-transparent"
+                    />
                   </div>
                 </div>
               </div>
